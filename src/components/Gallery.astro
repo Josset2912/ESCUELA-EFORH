@@ -1,0 +1,43 @@
+---
+import { getImage, Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import fs from "node:fs";
+import path from "node:path";
+
+const images = import.meta.glob<{ default: ImageMetadata }>("/src/assets/*");
+const imagePaths = Object.keys(images).filter((imagePath) => {
+  return imagePath.startsWith("/src/assets/");
+});
+
+// Ordenar por fecha de modificación (más reciente primero)
+const sortedImagePaths = imagePaths.sort((a, b) => {
+  const pathA = path.join(process.cwd(), a);
+  const pathB = path.join(process.cwd(), b);
+
+  const statsA = fs.statSync(pathA);
+  const statsB = fs.statSync(pathB);
+
+  // Orden descendente (más reciente primero)
+  return statsB.mtime.getTime() - statsA.mtime.getTime();
+});
+---
+
+<div id="main">
+  {
+    sortedImagePaths.map(async (imagePath) => {
+      const image = images[imagePath]();
+      const optimizedImage = await getImage({
+        src: image,
+        width: 1200,
+      });
+
+      return (
+        <article class="thumb">
+          <a class="image" href={optimizedImage.src}>
+            <Image src={image} height="750" alt="Imágen de EFORH" />
+          </a>
+        </article>
+      );
+    })
+  }
+</div>

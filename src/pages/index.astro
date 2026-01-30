@@ -1,0 +1,31 @@
+---
+import BaseHead from "@/components/BaseHead.astro";
+import ExternalScripts from "@/components/ExternalScripts.astro";
+import Footer from "@/components/Footer.astro";
+import Gallery from "@/components/Gallery.astro";
+import Header from "@/components/Header.astro";
+
+let title = "NUESTRO ÁLBUM DE FOTOS - EFORH";
+let description =
+  "Escuela de Voley EFORH - Nuestro álbum de fotos de eventos y actividades.";
+---
+
+<!doctype html>
+<html lang="en">
+  <BaseHead
+    title={title}
+    description={description}
+    author={"EFORH"}
+    og={"og-image.jpg"}
+  />
+
+  <body class="is-preload">
+    <div id="wrapper">
+      <Header title={title} />
+      <!--       <Footer title={title} description={description} />
+ -->
+      <Gallery />
+    </div>
+    <ExternalScripts />
+  </body>
+</html>
